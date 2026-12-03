@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>You're booked — twopalms</title>
+<meta name="robots" content="noindex,follow">
+<meta name="theme-color" content="#0C0C0B">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&family=Martian+Mono:wght@400..500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/creative/creative.css?v=3">
+<!-- Meta Pixel: PageView only. The Lead/Schedule conversion fires in the booking popup, never here. -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window,document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '1645505560339533');
+fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none" alt=""
+src="https://www.facebook.com/tr?id=1645505560339533&ev=PageView&noscript=1"></noscript>
+<style>
+  .thanks{min-height:100dvh;display:flex;flex-direction:column}
+  .thanks-in{flex:1;display:flex;flex-direction:column;justify-content:center;padding-top:40px;padding-bottom:80px}
+  .thanks h1{font-size:clamp(44px,7vw,88px);letter-spacing:-.05em;line-height:1;margin-bottom:20px}
+  .thanks .lead{font-size:19px;color:var(--band-ink-2);max-width:520px;margin-bottom:48px}
+  .next{list-style:none;margin:0 0 48px;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+  .next li{background:var(--band-card);border:1px solid var(--band-sep);border-radius:var(--r);padding:22px}
+  .next b{display:block;font-size:17px;margin:4px 0 6px}
+  .next p{color:var(--band-ink-2);font-size:15px}
+  @media (max-width:768px){.next{grid-template-columns:1fr}}
+</style>
+</head>
+<body class="band thanks">
+  <nav class="nav wrap-wide"><a class="nav-logo" href="/creative/" aria-label="twopalms"><img src="/assets/logo-white.png" alt="" width="28" height="28"><span>twopalms</span></a></nav>
+  <main class="wrap thanks-in">
+    <p class="eyebrow">Booked</p>
+    <h1>You're booked.<br><span class="soft">Check your inbox.</span></h1>
+    <p class="lead">The calendar invite with the Google Meet link is on its way. 15 minutes, no deck.</p>
+    <ol class="next">
+      <li><span class="eyebrow">Before the call</span><b>Have Ads Manager handy.</b><p>If you can share your screen, we'll size your plan on real numbers.</p></li>
+      <li><span class="eyebrow">On the call</span><b>We pick your volume.</b><p>Launch, Grow or Scale, based on what your account needs.</p></li>
+      <li><span class="eyebrow">After you say yes</span><b>First drop in 7 days.</b><p>Kickoff the next day, then a new drop every week.</p></li>
+    </ol>
+    <p><a class="btn btn-light" href="/creative/">← Back to the page</a></p>
+  </main>
+</body>
+</html>
