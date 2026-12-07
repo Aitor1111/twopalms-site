@@ -12,14 +12,15 @@
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
 
-  /* ---------- Meta pixel ---------- */
+  /* ---------- Meta pixel ----------
+     Pixel and event IDs live in /assets/tp-pixel.js. Each event fires
+     once per pageview; Lead/Schedule IDs are also handed to Cal.com (metadata)
+     so the server-side copy from /capi/ deduplicates against them. */
   var fired = {};
   function fbTrack(name, params, custom) {
     if (fired[name]) return;
     fired[name] = true;
-    if (typeof window.fbq !== 'function') return;
-    var id = 'tp-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 10);
-    window.fbq(custom ? 'trackCustom' : 'track', name, params || {}, { eventID: id });
+    if (window.tpPixel) window.tpPixel.track(name, params, custom);
   }
 
   /* ---------- spots (body[data-spots], 0–10) ---------- */
@@ -117,10 +118,16 @@
 
   /* ---------- booking ---------- */
   var PLANS = {
-    Launch: { ads: 100, price: '$2,900/mo', legend: '36 videos · 64 statics · + 12 GIFs free' },
-    Grow: { ads: 200, price: '$4,900/mo', legend: '72 videos · 128 statics · + 24 GIFs free' },
-    Scale: { ads: 300, price: '$6,900/mo', legend: '108 videos · 192 statics · + 36 GIFs free' }
+    Launch: { ads: 100, value: 2900, price: '$2,900/mo', legend: '36 videos · 64 statics · + 12 GIFs free' },
+    Grow: { ads: 200, value: 4900, price: '$4,900/mo', legend: '72 videos · 128 statics · + 24 GIFs free' },
+    Scale: { ads: 300, value: 6900, price: '$6,900/mo', legend: '108 videos · 192 statics · + 36 GIFs free' }
   };
+  /* Pixel params for a plan: monthly price as value (USD). Without a plan, no value. */
+  function planParams(contentName, plan) {
+    var p = { content_name: contentName, content_category: plan || 'none' };
+    if (plan && PLANS[plan]) { p.value = PLANS[plan].value; p.currency = 'USD'; }
+    return p;
+  }
   function suggestPlan(spend) {
     if (spend === '$80k+') return 'Scale';
     if (spend === '$30–80k') return 'Grow';
@@ -141,7 +148,7 @@
     bk.hidden = false;
     document.body.classList.add('lock');
     setStep(1);
-    fbTrack('InitiateCheckout', { content_name: 'creative-call', content_category: clickedPlan || 'none' });
+    fbTrack('InitiateCheckout', planParams('creative-call', PLANS[clickedPlan] ? clickedPlan : null));
     var first = $('.chips button', bk); if (first) first.focus({ preventScroll: true });
   }
   function closeBooking() {
@@ -185,7 +192,7 @@
     var plan = suggestPlan(ans.spend);
     fillPlan(plan);
     setStep(2);
-    fbTrack('ViewContent', { content_name: 'creative-calendar', content_category: plan });
+    fbTrack('ViewContent', planParams('creative-calendar', plan));
     mountCal(plan);
   });
   $('[data-bk-back]', bk).addEventListener('click', function () { setStep(1); });
@@ -196,11 +203,28 @@
       ' · Source: /creative/';
   }
 
+  /* Cal config: our answers in the notes + the tracking hand-off for /capi/ (metadata[...]). */
+  function calConfig(plan) {
+    var c = { layout: 'month_view', theme: 'light', notes: notes(plan) };
+    var meta = window.tpPixel ? window.tpPixel.calMetadata({
+      tp_page: 'creative', tp_plan: plan, tp_value: PLANS[plan] && PLANS[plan].value, tp_spend: ans.spend
+    }) : {};
+    for (var k in meta) c[k] = meta[k];
+    return c;
+  }
+  function fallbackHref(plan) {
+    var u = 'https://cal.com/' + CAL_LINK, q = [], c = calConfig(plan);
+    for (var k in c) if (k.indexOf('metadata[') === 0 || k === 'notes') q.push(encodeURIComponent(k) + '=' + encodeURIComponent(c[k]));
+    return u + '?' + q.join('&');
+  }
+
   function mountCal(plan) {
+    var fbLink = $('[data-cal-fallback] a', bk);
+    if (fbLink) fbLink.href = fallbackHref(plan);
     if (calMounted) {
       // Already rendered: re-render so the notes carry the new answers.
       $('#tp-cal').innerHTML = '';
-      try { window.Cal.ns.tp('inline', { elementOrSelector: '#tp-cal', calLink: CAL_LINK, config: { layout: 'month_view', theme: 'light', notes: notes(plan) } }); } catch (e) {}
+      try { window.Cal.ns.tp('inline', { elementOrSelector: '#tp-cal', calLink: CAL_LINK, config: calConfig(plan) }); } catch (e) {}
       return;
     }
     calMounted = true;
@@ -212,7 +236,7 @@
     (function (C, A, L) { var p = function (a, ar) { a.q.push(ar); }; var d = C.document; C.Cal = C.Cal || function () { var cal = C.Cal; var ar = arguments; if (!cal.loaded) { cal.ns = {}; cal.q = cal.q || []; d.head.appendChild(d.createElement('script')).src = A; cal.loaded = true; } if (ar[0] === L) { var api = function () { p(api, arguments); }; var namespace = ar[1]; api.q = api.q || []; if (typeof namespace === 'string') { cal.ns[namespace] = cal.ns[namespace] || api; p(cal.ns[namespace], ar); p(cal, ['initNamespace', namespace]); } else p(cal, ar); return; } p(cal, ar); }; })(window, 'https://app.cal.com/embed/embed.js', 'init');
     var Cal = window.Cal;
     Cal('init', 'tp', { origin: 'https://app.cal.com' });
-    Cal.ns.tp('inline', { elementOrSelector: '#tp-cal', calLink: CAL_LINK, config: { layout: 'month_view', theme: 'light', notes: notes(plan) } });
+    Cal.ns.tp('inline', { elementOrSelector: '#tp-cal', calLink: CAL_LINK, config: calConfig(plan) });
     Cal.ns.tp('ui', { theme: 'light', cssVarsPerTheme: { light: { 'cal-brand': '#0A0A0A' } }, hideEventTypeDetails: true, layout: 'month_view' });
     Cal.ns.tp('on', { action: 'linkReady', callback: function () { calReady = true; clearTimeout(timer); fallback.hidden = true; } });
     Cal.ns.tp('on', { action: 'linkFailed', callback: function () { fallback.hidden = false; } });
@@ -224,8 +248,8 @@
         callback: function () {
           if (fired.Lead) return;
           var plan2 = suggestPlan(ans.spend);
-          fbTrack('Schedule', { content_name: 'creative-call', content_category: plan2 });
-          fbTrack('Lead', { content_name: 'creative-call', content_category: plan2 });
+          fbTrack('Schedule', planParams('creative-call', plan2));
+          fbTrack('Lead', planParams('creative-call', plan2));
           setTimeout(function () { window.location.href = THANKS_URL; }, 700);
         }
       });

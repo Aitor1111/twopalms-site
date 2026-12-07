@@ -23,31 +23,37 @@ GitHub Pages keeps working meanwhile; nothing breaks by adding Cloudflare later.
 
 ## Meta pixel
 
-Pixel `1645505560339533`, client-side only. Base snippet + `PageView` in the
-`<head>` of `index.html`; the funnel events at the bottom of `main.js`.
+Pixel `1645505560339533`. **One file sets it up for every page:** `/assets/tp-pixel.js`,
+loaded synchronously in each `<head>`. Never paste Meta's inline snippet into a page
+as well, or PageView fires twice. Pages with it: `/`, `/creative/`, `/creative/thanks/`,
+`/more-ads/`, `/more-ads/short/`, `/more-ads/thanks/`, `/privacy/`. Not on `/plan/`
+(internal quote tool, noindex).
 
-| Event | Trigger |
-|---|---|
-| `PageView` | page load |
-| `InitiateCheckout` | first click on any CTA (`a[href="#call"]` / `a[href="#book"]`) |
-| `ViewContent` | Cal widget scrolls into view (20% visible) |
-| `Schedule` + `Lead` | booking completed |
+**No consent banner** (Tor's decision, 7-dic-2026): the pixel loads on every visit. Local hosts
+(`localhost`, `127.0.0.1`, `*.local`, `*.test`) never send anything to Meta.
 
-The booking event is the important one and the only non-obvious piece: Cal renders
-in a **cross-origin iframe**, so the pixel cannot see a booking by itself. We hook
-Cal's embed events (`bookingSuccessfulV2`, with `bookingSuccessful` as fallback for
-older embed builds). If the Cal embed is ever swapped or the namespace `15min`
-renamed, **the conversion event dies silently** — re-test in Meta Test Events after
-any change to the embed.
+| Page | Event | Trigger | Params |
+|---|---|---|---|
+| all | `PageView` | load (once; no automatic PageView on `#anchor` changes) | — |
+| `/creative/` | `InitiateCheckout` | booking popup opens | `content_name: creative-call`, plan + `value`/`currency: USD` if a plan card was clicked |
+| `/creative/` | `ViewContent` | spend answered → calendar shown (the "qualified" step; custom conversion *TP Cualificado* uses it) | suggested plan, `value` 2900/4900/6900, `USD` |
+| `/creative/` | `Schedule` + `Lead` | Cal.com booking confirmed, then redirect to `/creative/thanks/` | suggested plan, `value`, `USD` |
+| `/` | `InitiateCheckout` | first click on a `#call`/`#book` CTA | `content_name`: button text |
+| `/` | `ViewContent` | calendar 20% visible | `content_name: booking calendar` |
+| `/` | `Schedule` + `Lead` | Cal.com booking confirmed | `content_name: 15min intro call` |
+| `/more-ads/` | `InitiateCheckout` / `ViewContent` / `Schedule` + `Lead` | audit popup opens / reaches calendar / booking confirmed | `content_name: creative volume audit` |
+| `/more-ads/` | `AuditDisqualified` (custom) | answers "Under $10k" | — |
 
-Each event ships an `eventID` (`tp-<base36>`) so a future Conversions API
-integration can dedupe server-side events against these. Events fire at most once
-per pageview.
+Each event fires at most once per pageview and carries an `eventID`. The `Lead`/`Schedule`
+IDs are created on load and passed to the Cal.com embed as `metadata[tp_lead]` /
+`metadata[tp_schedule]` (plus fbp, fbc, external_id, user agent, URL, consent). Cal renders
+in a cross-origin iframe, so the browser only learns of a booking through Cal's embed events
+(`bookingSuccessfulV2`, with `bookingSuccessful` as fallback). If the embed or its namespace
+changes, **the conversion dies silently**: re-test in Meta Test Events after any change.
 
-**No CAPI yet, and no access token in this repo — ever.** This is a public repo on
-GitHub Pages with no server; a CAPI token here would let anyone inject fake events
-into the pixel. Server-side needs its own host (Cloudflare Worker + Cal.com
-`BOOKING_CREATED` webhook is the intended path).
+**Conversions API:** `capi/` holds a Cloudflare Worker that turns Cal.com's `BOOKING_CREATED`
+webhook into server-side `Schedule` + `Lead` with the same `event_id` and hashed email/phone/name.
+See `capi/README.md`. **No access token in this repo — ever.** It lives only as a Worker secret.
 
 ## Pending assets
 

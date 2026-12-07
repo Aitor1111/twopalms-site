@@ -1,0 +1,15 @@
+# Cloudflare Worker: Cal.com booking webhook → Meta Conversions API.
+# Secrets are NOT here. Set them once with:
+#   npx wrangler secret put META_CAPI_TOKEN
+#   npx wrangler secret put CAL_WEBHOOK_SECRET
+name = "twopalms-capi"
+main = "worker.js"
+compatibility_date = "2026-11-01"
+workers_dev = true
+
+[observability]
+enabled = true
+
+# While testing, uncomment and paste the code from Events Manager › Test events.
+# [vars]
+# META_TEST_EVENT_CODE = "TEST12345"

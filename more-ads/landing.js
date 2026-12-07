@@ -36,17 +36,11 @@
   var ON = '#00E000', OFF = 'rgba(255,255,255,.14)';
 
   /* ---------- Meta pixel ---------------------------------------------------
-     Base pixel + PageView sit in each page's <head>. Events carry an eventID
-     for future Conversions API dedup and fire at most once per pageview. */
-  var fbFired = {};
-  function fbEventId() {
-    return 'tp-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 10);
-  }
+     Pixel and event IDs live in /assets/tp-pixel.js. Events fire at
+     most once per pageview; Lead/Schedule IDs also go to Cal.com (metadata) so
+     the server-side copy from /capi/ deduplicates against them. */
   function fbTrack(name, params, custom) {
-    if (fbFired[name]) return;
-    fbFired[name] = true;
-    if (typeof window.fbq !== 'function') return;
-    window.fbq(custom ? 'trackCustom' : 'track', name, params || {}, { eventID: fbEventId() });
+    if (window.tpPixel) window.tpPixel.track(name, params, custom);
   }
 
   /* ---------- maths (ported 1:1 from the canvas) --------------------------- */
@@ -266,15 +260,20 @@
     }
     var ns = 'tp' + Date.now();
     var a = state.ans;
+    var cfg = {
+      layout: "month_view",
+      useSlotsViewOnSmallScreen: "true",
+      notes: 'Spend: ' + a.spend + ' · Sells: ' + a.vertical + ' · Role: ' + a.role
+        + ' · Calc: ' + spendVal() + '/mo, ' + state.cur + ' ads/wk, pack auto'
+    };
+    if (window.tpPixel) {
+      var meta = window.tpPixel.calMetadata({ tp_page: 'more-ads', tp_spend: a.spend });
+      for (var k in meta) cfg[k] = meta[k];
+    }
     Cal("init", ns, { origin: "https://app.cal.com" });
     Cal.ns[ns]("inline", {
       elementOrSelector: "#cal-qual",
-      config: {
-        layout: "month_view",
-        useSlotsViewOnSmallScreen: "true",
-        notes: 'Spend: ' + a.spend + ' · Sells: ' + a.vertical + ' · Role: ' + a.role
-          + ' · Calc: ' + spendVal() + '/mo, ' + state.cur + ' ads/wk, pack auto'
-      },
+      config: cfg,
       calLink: CAL_LINK
     });
     Cal.ns[ns]("ui", {
@@ -291,6 +290,8 @@
       Cal.ns[ns]("on", {
         action: action,
         callback: function () {
+          if (state.booked) return; // V2 and legacy both fire: one redirect only
+          state.booked = true;
           fbTrack('Schedule', { content_name: 'creative volume audit' });
           fbTrack('Lead', { content_name: 'creative volume audit' });
           setTimeout(function () { window.location.href = THANKS_URL; }, 700);

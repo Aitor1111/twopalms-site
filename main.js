@@ -178,22 +178,21 @@
   Cal("init", "15min", { origin: "https://app.cal.com" });
   Cal.config = Cal.config || {};
   Cal.config.forwardQueryParams = true;
-  Cal.ns["15min"]("inline", { elementOrSelector: "#my-cal-inline-15min", config: { layout: "month_view", useSlotsViewOnSmallScreen: "true" }, calLink: "aitor-truji/15min" });
+  function calConfig() {
+    var c = { layout: "month_view", useSlotsViewOnSmallScreen: "true" };
+    if (window.tpPixel) { var m = window.tpPixel.calMetadata({ tp_page: 'home' }); for (var k in m) c[k] = m[k]; }
+    return c;
+  }
+  Cal.ns["15min"]("inline", { elementOrSelector: "#my-cal-inline-15min", config: calConfig(), calLink: "aitor-truji/15min" });
+
   Cal.ns["15min"]("ui", { theme: "light", hideEventTypeDetails: false, layout: "month_view" });
 
   /* Meta pixel — conversion events.
-     Base pixel + PageView live in index.html <head>; this fires the funnel.
-     Every event carries an eventID so a future Conversions API integration
-     can dedupe server events against these browser ones. */
-  var fbFired = {};
-  function fbEventId() {
-    return 'tp-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 10);
-  }
+     Pixel and event IDs live in /assets/tp-pixel.js; this fires the funnel.
+     The Lead/Schedule IDs also travel to Cal.com (metadata above), so the
+     server-side copy from /capi/ deduplicates against these browser events. */
   function fbTrack(name, params) {
-    if (fbFired[name]) return;
-    fbFired[name] = true;
-    if (typeof window.fbq !== 'function') return;
-    window.fbq('track', name, params || {}, { eventID: fbEventId() });
+    if (window.tpPixel) window.tpPixel.track(name, params);
   }
 
   /* Booking completed — the money event. Cal renders in a cross-origin iframe,
