@@ -1,0 +1,887 @@
+<!DOCTYPE html>
+<html lang="en" data-plan="25" data-style="studio" data-accent="yellow">
+
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Statics by twopalms · Never run out of Meta ads to test</title>
+<meta name="description" content="Get up to 100 new static ads every week, from $97/week. A senior designer reviews each ad. Your first batch is ready within 48 hours of payment.">
+
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://twopalms.studio/statics/">
+<meta name="theme-color" content="#ffffff">
+<meta name="color-scheme" content="light">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Never run out of Meta ads to test.">
+<meta property="og:description" content="Get up to 100 designer-approved ads every week, from $97/week. First batch within 48 hours of payment.">
+<meta property="og:url" content="https://twopalms.studio/statics/">
+
+<meta property="og:image" content="https://twopalms.studio/statics/assets/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Statics by twopalms. New Meta ads every week from $97.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/sun.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/instrument.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="statics.css">
+<link rel="stylesheet" href="systems.css">
+<link rel="preload" href="assets/work/P07.webp" as="image">
+<script>
+
+(function () {
+  document.documentElement.classList.add('js');
+
+  if (/[?&]motion=0(&|$)/.test(location.search)) document.documentElement.setAttribute('data-motion', 'off');
+
+  if (/[?&](checkout=|sheet=1)/.test(location.search)) document.documentElement.setAttribute('data-instant', '');
+
+  setTimeout(function () {
+    if (window.STATICS && window.STATICS.motionReady) return;
+    [].forEach.call(document.querySelectorAll('[data-reveal],[data-cal],.step'), function (el) { el.setAttribute('data-in', 'instant'); el.setAttribute('data-seg', 'instant'); });
+  }, 4000);
+  window.STATICS = {
+    TERMS_URL: '/statics/terms/',
+
+    CALL_URL: 'https://cal.com/aitor-truji/15min',
+
+    CLOCK_START: 'payment',
+    FIRST_DROP_HOURS: 48,
+
+    RENEWAL_DAYS: 7,
+    RENEWAL_ANCHOR: 'payment',
+    LEADS_URL: location.hostname === '127.0.0.1' || location.hostname === 'localhost'
+      ? 'http://127.0.0.1:4493/leads'
+      : 'https://statics-production-23cbc7ed.up.railway.app/leads',
+
+    PROOF: '',
+
+    DOCK: false,
+
+    PLANS: {
+      25:  { name: 'Statics 25',  n: 25,  price: 97,  concepts: 5,  id: 'statics_25' },
+      50:  { name: 'Statics 50',  n: 50,  price: 179, concepts: 10, id: 'statics_50' },
+      100: { name: 'Statics 100', n: 100, price: 299, concepts: 20, id: 'statics_100' }
+    },
+
+    HERO_PLAN: {
+      50: { e: 'For brands spending $30–75k/mo on Meta' },
+      100: { e: 'For agencies and brands at $75k+/mo' }
+    },
+    VARIANTS: {
+      B: { d11: true, e: 'The week-1 guarantee', h: ['Wouldn’t run your first batch? We refund the week.'],
+           s: 'And you keep the ads. Weekly plans start at $97. Decide before your second payment on day 7.' },
+      C: { e: 'A designer approves every ad', h: ['AI ads look like AI ads. A designer makes sure yours don’t.'],
+           s: 'New Meta ads in your brand’s fonts, from $97/week. First batch within 48 hours of payment. No calls required.' }
+    },
+    ANGLES: {
+      price:    { e: 'Weekly plans for brands on Meta', h: ['Fresh ads to test.', 'From $97/week.'],
+                  s: 'Both sizes and the copy included. First batch within 48 hours of payment.' },
+      risk:     { d11: true, e: 'The week-1 guarantee', h: ['Wouldn’t run your first batch? We refund the week.'],
+                  s: 'And you keep the ads. New Meta ads every week from $97/week. Cancel anytime.' },
+      fatigue:  { e: 'For tired ad accounts', h: ['Still running the same 6 ads?'],
+                  s: 'Get up to 100 new ads every week from $97/week. First batch within 48 hours of payment.' },
+      designer: { e: 'A designer approves every ad', h: ['AI ads look like AI ads. A designer makes sure yours don’t.'],
+                  s: 'Your fonts, your real product, built for your buyer. Fresh ads every week from $97/week.' },
+      speed:    { e: 'From $97/week', h: ['New Meta ads, ready to run in 48 hours.'],
+                  s: 'Then fresh ads each week. Cancel anytime.' },
+      nocall:   { e: 'No calls · No agency', h: ['Skip the calls. Send a two-minute brief.'],
+                  s: 'Get new Meta ads from $97/week. First batch within 48 hours of payment.' },
+      volume:   { e: '5 versions of every concept', h: ['Test up to 100 new ads.', 'Every week.'],
+                  s: 'Choose 5, 10 or 20 concepts a week. Both sizes and copy included. From $97/week.' }
+    }
+  };
+})();
+</script>
+<script src="work.js" defer></script>
+
+<script src="/assets/tp-pixel.js?v=5" defer></script>
+</head>
+
+<body id="page">
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="i-expand" viewBox="0 0 24 24"><path d="M14 5h5v5M19 5l-6 6m-3 8H5v-5m0 5 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 20 20"><path d="M4 10h12M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-down" viewBox="0 0 20 20"><path d="M10 4v12M5 11l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-x" viewBox="0 0 20 20"><path d="M5 5l10 10M15 5L5 15" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 20 20"><rect x="7" y="7" width="9" height="9" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M13 7V5.5A1.5 1.5 0 0 0 11.5 4h-6A1.5 1.5 0 0 0 4 5.5v6A1.5 1.5 0 0 0 5.5 13H7" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
+  <symbol id="i-check" viewBox="0 0 20 20"><path d="M4.5 10.5l3.5 3.5 7.5-8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</svg>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="#page" aria-label="Statics by twopalms"><img data-sun src="assets/sun.svg" width="38" height="38" alt=""><b>Statics</b><span>by twopalms</span></a>
+    <div class="top-actions">
+      <a class="top-sign" href="mailto:tor@twopalms.studio">Contact <svg width="20" height="20" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      <a class="top-plans" href="#pricing">See plans <svg width="20" height="20" aria-hidden="true"><use href="#i-down"/></svg></a>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+<section class="hero" id="top" data-variant="A">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <p class="qualify" data-hero="e">For brands scaling on Meta</p>
+      <h1 class="h1 pitch" data-hero="h"><span>Never run out of</span> <span>Meta ads to test.</span> <strong><small>From</small> $97<em>/week.</em></strong></h1>
+      <p class="lead" data-hero="s">Send us your product link. Get <b>designer‑approved static ads</b> with copy <b>in&nbsp;48&nbsp;hours</b>, then up to 100 fresh ads a week.</p>
+      <div class="action">
+        <a class="btn btn-buy" data-buy="hero" href="mailto:tor@twopalms.studio?subject=Statics%2025">
+          <span class="order-prints" aria-hidden="true"><img src="assets/work/P07-sm.webp" width="28" height="35" alt=""><img src="assets/work/R25-sm.webp" width="28" height="35" alt=""><img src="assets/work/H02-sm.webp" width="28" height="35" alt=""></span>
+          <span data-order-label>Get my ads</span>
+          <i class="btn-ar" aria-hidden="true"><svg width="20" height="20" aria-hidden="true"><use href="#i-arrow"/></svg></i>
+        </a>
+        <a href="#sample" class="sample-link">See a sample week <svg width="20" height="20" aria-hidden="true"><use href="#i-down"/></svg></a>
+      </div>
+      <p class="small reassure">Wouldn’t run them? We refund week 1. Keep the ads. <a class="link" href="/statics/terms/" data-track="TermsOpen">Details</a></p>
+      <p class="small proof" data-proof hidden></p>
+    </div>
+    <div class="showcase" role="region" aria-label="Selected work" aria-roledescription="carousel">
+      <div class="stage">
+        <div class="prints">
+          <button class="print" type="button" data-work="0" aria-label="Enlarge ZZEN · Airport"><img src="assets/work/R25.webp" width="800" height="1000" alt="" decoding="async"></button>
+          <button class="print" type="button" data-work="1" aria-label="Enlarge Emery Optics · Montecarlo"><img src="assets/work/P07.webp" width="800" height="1000" alt="" decoding="async" fetchpriority="high"></button>
+          <button class="print" type="button" data-work="2" aria-label="Enlarge EDEL · Rogue Tempo"><img src="assets/work/P05.webp" width="800" height="1000" alt="" decoding="async"></button>
+        </div>
+        <div class="hero-alt" hidden></div>
+        <svg class="seal" viewBox="0 0 120 120" role="img" aria-label="Designer approved">
+          <defs><path id="circle" d="M60 60m-44 0a44 44 0 1 1 88 0a44 44 0 1 1 -88 0"/></defs>
+          <circle cx="60" cy="60" r="58" fill="#FFDD32" stroke="#fff" stroke-width="4"/>
+          <text><textPath href="#circle" textLength="275">DESIGNER APPROVED ✳ DESIGNER APPROVED ✳ </textPath></text>
+          <image x="24" y="24" width="72" height="72" href="assets/sun.svg"/>
+        </svg>
+      </div>
+      <div class="controls">
+        <a aria-label="Play the 16-second Statics reel" class="play" href="assets/reel.mp4" data-reel>
+          <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 1.5Q3 .7 4 1.3L13 6.6Q13.6 7 13 7.5L4 12.7Q3 13.3 3 12.4Z" fill="currentColor"/></svg>
+          Play reel <span>0:16</span>
+        </a>
+        <div class="paging">
+          <button type="button" aria-label="Previous work" data-step="-1"><svg width="20" height="20" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+          <span class="position" aria-live="polite" aria-atomic="true">01 / 08</span>
+          <button type="button" aria-label="Next work" data-step="1"><svg width="20" height="20" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="wrap client-work">
+    <p class="client-title">Brands we’ve made ads for</p>
+    <div class="client-logos" role="group" aria-label="View work by brand">
+      <button type="button" data-work="6" aria-label="View work for HiStrips"><img src="assets/logos/histrips.svg" alt="HiStrips"></button>
+      <button type="button" data-work="8" aria-label="View work for ZZEN Labs"><img src="assets/logos/zzen.svg" alt="ZZEN Labs"></button>
+      <button type="button" data-work="4" aria-label="View work for Anora"><img src="assets/logos/anora.svg" alt="Anora"></button>
+      <button type="button" data-work="15" aria-label="View work for Monk"><img src="assets/logos/monk.png" alt="Monk"></button>
+      <button type="button" data-client="daily" aria-label="View work for Daily Bio Labs"><img src="assets/logos/dailybiolabs.png" alt="Daily Bio Labs"></button>
+      <button type="button" data-work="2" aria-label="View work for EDEL by Eulalia de Lucia"><svg aria-hidden="true" class="client-mark" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 5252 298" height="298" width="5252">
+<path fill="black" d="M4979.75 291.09H5031.12L5057.8 215.828H5171.29L5197.97 291.09H5251.33L5141.82 6.76934H5088.86L4979.75 291.09ZM5114.34 55.7491H5115.54L5158.14 177.999H5071.34L5114.34 55.7491ZM4905.92 291.09H4955.7V6.76934H4905.92V291.09ZM4865.3 97.1626C4859.33 35.8386 4808.76 0.398208 4744.65 0C4659.43 0 4608.46 67.6952 4608.46 148.93C4608.46 230.164 4659.43 297.859 4744.65 297.859C4813.54 297.859 4861.72 250.871 4865.7 182.777H4817.12C4813.14 224.191 4788.85 257.242 4744.65 257.242C4683.72 257.242 4658.23 203.484 4658.23 148.93C4658.23 94.3751 4683.72 40.617 4744.65 40.617C4786.06 40.617 4807.16 64.5095 4815.53 97.1626H4865.3ZM4337.84 188.75C4337.84 261.622 4384.43 297.859 4454.51 297.859C4524.6 297.859 4571.19 261.622 4571.19 188.75V6.76934H4521.41V172.424C4521.41 210.652 4519.02 254.853 4454.51 254.853C4390 254.853 4387.61 210.652 4387.61 172.424V6.76934H4337.84V188.75ZM4123.92 291.09H4318.25V248.083H4173.7V6.76934H4123.92V291.09ZM3762.35 291.09H3969.81V248.083H3812.12V164.858H3955.48V124.241H3812.12V49.776H3967.03V6.76934H3762.35V291.09ZM3478.42 291.09H3596.29C3683.9 291.09 3721.73 227.377 3721.73 148.93C3721.73 70.4826 3683.9 6.76934 3596.29 6.76934H3478.42V291.09ZM3528.2 47.3866H3577.18C3655.23 47.3866 3671.95 91.9859 3671.95 148.93C3671.95 205.873 3655.23 250.473 3577.18 250.473H3528.2V47.3866ZM3069.07 291.09H3120.44L3147.12 215.828H3260.61L3287.28 291.09H3340.64L3231.14 6.76934H3178.18L3069.07 291.09ZM3203.66 55.7491H3204.86L3247.46 177.999H3160.65L3203.66 55.7491ZM2995.24 291.09H3045.02V6.76934H2995.24V291.09ZM2773.68 291.09H2968V248.083H2823.45V6.76934H2773.68V291.09ZM2478.05 291.09H2529.42L2556.1 215.828H2669.59L2696.26 291.09H2749.62L2640.12 6.76934H2587.16L2478.05 291.09ZM2612.64 55.7491H2613.84L2656.44 177.999H2569.63L2612.64 55.7491ZM2271.78 291.09H2466.1V248.083H2321.55V6.76934H2271.78V291.09ZM1985.46 188.75C1985.46 261.622 2032.05 297.859 2102.14 297.859C2172.22 297.859 2218.81 261.622 2218.81 188.75V6.76934H2169.04V172.424C2169.04 210.652 2166.65 254.853 2102.14 254.853C2037.63 254.853 2035.24 210.652 2035.24 172.424V6.76934H1985.46V188.75ZM1745.58 291.09H1953.05V248.083H1795.36V164.858H1938.71V124.241H1795.36V49.776H1950.26V6.76934H1745.58V291.09ZM1450.91 291.09H1500.69V179.592L1607.01 6.76934H1551.26L1477.19 134.196L1401.93 6.76934H1344.19L1450.91 179.592V291.09ZM1161.41 47.3866H1242.65C1269.73 47.3866 1284.46 57.7399 1284.46 86.4109C1284.46 111.896 1266.54 125.834 1242.65 125.834H1161.41V47.3866ZM1111.64 291.09H1242.25C1315.92 291.09 1346.98 256.446 1346.98 211.846C1346.98 173.22 1328.26 146.142 1293.62 138.576V137.78C1319.5 126.63 1334.23 105.923 1334.23 77.2522C1334.23 29.8654 1300.79 6.76934 1249.81 6.76934H1111.64V291.09ZM1161.41 161.672H1249.42C1279.68 161.672 1297.2 177.601 1297.2 205.475C1297.2 233.35 1279.68 250.473 1249.42 250.473H1161.41V161.672ZM772.364 291.09H966.689V248.083H822.14V6.76934H772.364V291.09ZM526.192 291.09H733.658V248.083H575.968V164.858H719.322V124.241H575.968V49.776H730.871V6.76934H526.192V291.09ZM246.172 291.09H364.041C451.647 291.09 489.477 227.377 489.477 148.93C489.477 70.4826 451.647 6.76934 364.041 6.76934H246.172V291.09ZM295.948 47.3866H344.928C422.976 47.3866 439.701 91.9859 439.701 148.93C439.701 205.873 422.976 250.473 344.928 250.473H295.948V47.3866ZM0 291.09H207.466V248.083H49.776V164.858H193.131V124.241H49.776V49.776H204.679V6.76934H0V291.09Z"></path>
+</svg></button>
+      <button type="button" data-work="1" aria-label="View work for Emery Optics"><img src="assets/logos/emery.png" alt="Emery Optics"></button>
+      <button type="button" data-work="16" aria-label="View work for CapyChews"><img src="assets/logos/capychews.svg" alt="CapyChews"></button>
+      <button type="button" data-client="glow" aria-label="View work for GlowDrop"><span>GLOWDROP</span></button>
+    </div>
+  </div>
+  <div class="portfolio">
+  <div class="shelf" role="group" aria-label="More work from the studio">
+    <button type="button" data-work="3" aria-label="Enlarge Histrips · Red light"><img src="assets/work/P15-sm.webp" width="352" height="440" alt="" decoding="async" loading="lazy"></button>
+    <button type="button" data-work="4" aria-label="Enlarge Anora · Restore"><img src="assets/work/R06-sm.webp" width="352" height="440" alt="" decoding="async" loading="lazy"></button>
+    <button type="button" data-work="5" aria-label="Enlarge Siraat · 75 years"><img src="assets/work/F11-sm.webp" width="352" height="440" alt="" decoding="async" loading="lazy"></button>
+    <button type="button" data-work="6" aria-label="Enlarge Histrips · Claw machine"><img src="assets/work/E09-sm.webp" width="352" height="440" alt="" decoding="async" loading="lazy"></button>
+    <button type="button" data-work="7" aria-label="Enlarge Emery Optics · Winter"><img src="assets/work/R13-sm.webp" width="352" height="440" alt="" decoding="async" loading="lazy"></button>
+    <button type="button" data-work="8" aria-label="Enlarge ZZEN · Daily ritual"><img src="assets/work/R28-sm.webp" width="352" height="440" alt="" decoding="async" loading="lazy"></button>
+    <button type="button" data-work="9" aria-label="Enlarge Anora · Daily routine"><img src="assets/work/P03-sm.webp" width="352" height="440" alt="" decoding="async" loading="lazy"></button>
+    <button type="button" data-work="10" aria-label="Enlarge Histrips · Paint"><img src="assets/work/P09-sm.webp" width="352" height="440" alt="" decoding="async" loading="lazy"></button>
+    <button type="button" data-work="11" aria-label="Enlarge Siraat · Holiday gift"><img src="assets/work/R17-sm.webp" width="352" height="440" alt="" decoding="async" loading="lazy"></button>
+    <button type="button" data-work="12" aria-label="Enlarge Emery Optics · Winter sun"><img src="assets/work/E13-sm.webp" width="352" height="440" alt="" decoding="async" loading="lazy"></button>
+    <button type="button" data-work="13" aria-label="Enlarge Histrips · Head thoughts"><img src="assets/work/P16-sm.webp" width="352" height="440" alt="" decoding="async" loading="lazy"></button>
+    <button type="button" data-work="14" aria-label="Enlarge Siraat · Wok"><img src="assets/work/R22-sm.webp" width="352" height="440" alt="" decoding="async" loading="lazy"></button>
+    <button type="button" data-work="15" aria-label="Enlarge Monk · Product guide"><img src="assets/work/P19-sm.webp" width="352" height="440" alt="" decoding="async" loading="lazy"></button>
+    <button type="button" data-work="16" aria-label="Enlarge Capychews · Bedtime"><img src="assets/work/E02-sm.webp" width="352" height="440" alt="" decoding="async" loading="lazy"></button>
+    <button type="button" data-work="17" aria-label="Enlarge Emery Optics · Frame guide"><img src="assets/work/P06-sm.webp" width="352" height="440" alt="" decoding="async" loading="lazy"></button>
+    <button type="button" data-work="18" aria-label="Enlarge ZZEN · Magnesium"><img src="assets/work/R32-sm.webp" width="352" height="440" alt="" decoding="async" loading="lazy"></button>
+    <button type="button" data-work="19" aria-label="Enlarge Anora · Two for one"><img src="assets/work/R01-sm.webp" width="352" height="440" alt="" decoding="async" loading="lazy"></button>
+    <button type="button" data-work="20" aria-label="Enlarge Emery Optics · Second pair"><img src="assets/work/R14-sm.webp" width="352" height="440" alt="" decoding="async" loading="lazy"></button>
+    <button type="button" data-work="21" aria-label="Enlarge ZZEN · Coffee"><img src="assets/work/E23-sm.webp" width="352" height="440" alt="" decoding="async" loading="lazy"></button>
+    <button type="button" data-work="22" aria-label="Enlarge Emery Optics · Screen glasses"><img src="assets/work/R12-sm.webp" width="352" height="440" alt="" decoding="async" loading="lazy"></button>
+    <button type="button" data-work="23" aria-label="Enlarge Histrips · Night shift"><img src="assets/work/P10-sm.webp" width="352" height="440" alt="" decoding="async" loading="lazy"></button>
+  </div>
+  <div class="browse">
+    <button type="button" data-step="-1" aria-label="Scroll examples left" hidden><svg width="22" height="22" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+    <button type="button" data-step="1" aria-label="Scroll examples right"><svg width="22" height="22" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+  </div>
+  </div>
+</section>
+<script>
+
+(function () {
+  var S = window.STATICS, q; try { q = new URLSearchParams(location.search); } catch (e) { return; }
+  var hero = document.getElementById('top'), root = document.documentElement;
+  var plan = q.get('plan'); plan = Object.hasOwn(S.PLANS,plan) ? plan : '25';
+  var a = (q.get('a') || '').toLowerCase(), v = (q.get('v') || 'A').toUpperCase();
+
+  try {
+    if (q.get('checkout') || q.get('sheet')) {
+      if (!q.get('a')) a = sessionStorage.getItem('statics_a') || '';
+      if (!q.get('v')) v = sessionStorage.getItem('statics_v') || 'A';
+    } else { sessionStorage.setItem('statics_a', a); sessionStorage.setItem('statics_v', v); }
+  } catch (e) {}
+  if (!Object.hasOwn(S.ANGLES, a)) a = '';
+  var d11 = S.RENEWAL_ANCHOR === 'first_drop';
+  var h1 = hero.querySelector('[data-hero="h"]');
+  var qualifier = hero.querySelector('[data-hero="e"]');
+  var intro = hero.querySelector('[data-hero="s"]');
+  var control = { e: qualifier.textContent };
+  var headlines = {
+    pipeline: '<span>Never run out of</span> <span>Meta ads to test.</span>',
+    launch: '<span>Test fresh Meta</span> <span>ads every week.</span>',
+    week: '<span>More Meta ads</span> <span>to test and scale.</span>'
+  };
+  var requested = q.get('headline');
+  var headline = Object.hasOwn(headlines,requested) ? requested : 'pipeline';
+  S.state = {plan: plan, a: a, v: 'A'};
+  S.renderHero = function (plan) {
+    var pick = null;
+    if (plan !== '25') pick = S.HERO_PLAN[plan];
+    else if (S.ANGLES[a] && (d11 || !S.ANGLES[a].d11)) pick = S.ANGLES[a];
+    else if (S.VARIANTS[v] && (d11 || !S.VARIANTS[v].d11)) pick = S.VARIANTS[v];
+    var variant = plan === '25' && S.VARIANTS[v] && (d11 || !S.VARIANTS[v].d11) ? v : 'A';
+    S.state.v = variant;
+    root.setAttribute('data-plan', plan);
+    hero.setAttribute('data-variant', variant);
+    var p = S.PLANS[plan];
+    qualifier.textContent = (pick || control).e;
+    if (pick && pick.s) intro.textContent = pick.s;
+    h1.className = 'h1';
+    if (!pick || pick === S.HERO_PLAN[plan]) {
+      h1.classList.add('pitch');
+      h1.dataset.pitch = headline;
+      var basePlan = plan === '25';
+      h1.innerHTML = headlines[headline] + ' <strong>' + (basePlan ? '<small>From</small> ' : '') + '$' + p.price + '<em>/week.</em></strong>';
+      intro.innerHTML = 'Send us your product link. Get <b>designer‑approved static ads</b> with copy <b>in&nbsp;48&nbsp;hours</b>, then ' + (basePlan ? 'up to 100' : p.n) + ' fresh ads a week.';
+    } else {
+      h1.textContent = '';
+      pick.h.forEach(function(t, i) {
+        var span = document.createElement('span');
+        span.className = 'ln';
+        span.textContent = t;
+        if (i) h1.appendChild(document.createTextNode(' '));
+        h1.appendChild(span);
+      });
+      if (pick.h.join(' ').length > 28) h1.classList.add('h1-long');
+    }
+
+  };
+  S.renderHero(plan);
+})();
+</script>
+
+<section class="sec week" id="week" aria-label="One week of Statics">
+  <div class="wrap delivery" id="sample" data-view="closed" data-hide-bar>
+    <div class="parcel" data-pane="closed">
+      <header class="week-title">
+        <p class="eyebrow">One week of Statics</p>
+        <h2 class="h2" id="week-title">Your ads <em>are ready.</em></h2>
+        <p class="lead">A selection from our HiStrips campaigns. Five ideas, five ads each.</p>
+      </header>
+      <button class="folder" type="button" aria-label="Open the HiStrips sample folder, 5 ideas with 5 ads each" aria-controls="album">
+        <span class="folder-icon" aria-hidden="true">
+          <svg class="folder-back" viewBox="0 0 400 284">
+            <defs>
+              <linearGradient id="spine" x2="0" y2="1">
+                <stop stop-color="#8adeff"/><stop offset=".035" stop-color="#4bb5fa"/><stop offset=".21" stop-color="#1682df"/><stop offset=".6" stop-color="#1966bc"/><stop offset="1" stop-color="#75ccff"/>
+              </linearGradient>
+            </defs>
+            <path d="M5 267V20Q5 1 25 1H138Q150 1 159 10L173 23Q180 30 193 30H375Q395 30 395 50V267Q395 282 380 282H20Q5 282 5 267Z" fill="url(#spine)" stroke="#3393de" stroke-width=".7"/>
+            <path d="M8 18Q8 3 25 3H137Q149 3 158 12L172 25Q180 32 193 32H374Q391 32 392 49" stroke="#fff" stroke-opacity=".5" stroke-width="2" fill="none"/>
+          </svg>
+          <span class="sheets"></span>
+          <span class="peeks">
+            <img src="assets/work/H06-sm.webp" width="352" height="440" alt="" loading="lazy">
+            <img src="assets/work/H11-sm.webp" width="352" height="440" alt="" loading="lazy">
+            <img src="assets/work/H02-sm.webp" width="352" height="440" alt="" loading="lazy">
+          </span>
+          <span class="folder-front">
+            <span class="folder-name">
+              <svg width="30" height="27" viewBox="0 0 30 27" fill="none">
+                <path d="M10 1h10l10 17H20Z" fill="#fbbc04"/><path d="M0 18 10 1l5 8.5L5 26.5Z" fill="#34a853"/>
+                <path d="M10 18h20l-5 8.5H5Z" fill="#4285f4"/><path d="M10 1h10l-5 8.5Z" fill="#188038"/>
+                <path d="M0 18h10l-5 8.5Z" fill="#1967d2"/><path d="M20 18h10l-5 8.5Z" fill="#ea4335"/>
+              </svg>
+              <span>HiStrips <small>Weekly ads</small></span>
+            </span>
+            <svg class="seal" viewBox="0 0 120 120">
+              <circle cx="60" cy="60" r="58" fill="#ffdd32" stroke="#fff" stroke-width="4"/>
+              <text><textPath href="#circle" textLength="274">STATICS BY TWOPALMS ✳ STATICS BY TWOPALMS ✳ </textPath></text>
+              <image x="24" y="24" width="72" height="72" href="assets/sun.svg"/>
+            </svg>
+          </span>
+        </span>
+        <span class="invite" aria-hidden="true">
+          <svg viewBox="0 0 92 54" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M88 4C91 39 51 31 63 17C75 3 88 57 6 40M18 30L5 40L18 51"/>
+          </svg>
+          <span class="click-word">Click</span><span class="tap-word">Tap</span> to open
+        </span>
+      </button>
+    </div>
+
+    <div class="album" data-pane="album" id="album" hidden>
+      <div class="album-intro">
+        <div class="mini-folder" aria-hidden="true"><img data-sun src="assets/sun.svg" width="42" height="42" alt=""></div>
+        <div><p class="eyebrow">HiStrips · Sample week</p>
+          <h3 class="h3">Pick an ad.</h3>
+          <p>See both sizes, the headline and the primary text.</p>
+        </div>
+        <button type="button" class="folder-action" data-close-folder>Close<span> folder</span><svg width="18" height="18" aria-hidden="true"><use href="#i-x"/></svg></button>
+      </div>
+      <div class="fan" role="group" aria-label="All concepts and versions"></div>
+    </div>
+
+    <div class="proof-view" data-pane="proof" hidden>
+      <div class="proof-tools">
+        <button type="button" class="folder-action" data-all>
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+            <rect x="1" y="1" width="5" height="5" rx="1.2"/><rect x="10" y="1" width="5" height="5" rx="1.2"/>
+            <rect x="1" y="10" width="5" height="5" rx="1.2"/><rect x="10" y="10" width="5" height="5" rx="1.2"/>
+          </svg>All ads
+        </button>
+        <div class="proof-paging">
+          <button type="button" data-move="-1" aria-label="Previous ad"><svg width="22" height="22" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+          <span data-index></span>
+          <button type="button" data-move="1" aria-label="Next ad"><svg width="22" height="22" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+        </div>
+      </div>
+      <div class="proof-main">
+        <div class="proof-pair">
+          <button type="button" data-zoom="feed"><img width="800" height="1000" alt=""><span>Feed · 4:5 <svg width="14" height="14" aria-hidden="true"><use href="#i-expand"/></svg></span></button>
+          <button type="button" data-zoom="story"><img width="648" height="1152" alt=""><span>Stories · 9:16 <svg width="14" height="14" aria-hidden="true"><use href="#i-expand"/></svg></span></button>
+        </div>
+        <div class="proof-copy">
+          <header aria-live="polite" aria-atomic="true"><p class="eyebrow" data-version></p><h3 class="h3" data-idea></h3></header>
+          <div class="copyblock">
+            <p class="eyebrow">Primary text</p>
+            <button type="button" class="btn-sm" data-copy="primary" aria-label="Copy primary text"><svg width="20" height="20" aria-hidden="true"><use href="#i-copy"/></svg><span data-swap>Copy</span></button>
+            <p class="copytext" data-copytext="primary" id="primary"></p>
+            <button type="button" class="expand-copy" aria-expanded="false" aria-controls="primary">Read full text</button>
+          </div>
+          <div class="copyblock">
+            <p class="eyebrow">Headline</p>
+            <button type="button" class="btn-sm" data-copy="headline" aria-label="Copy headline"><svg width="20" height="20" aria-hidden="true"><use href="#i-copy"/></svg><span data-swap>Copy</span></button>
+            <p class="copytext" data-copytext="headline"></p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <noscript><p>Enable JavaScript to browse both ad sizes and the accompanying copy.</p></noscript>
+  </div>
+</section>
+
+<section class="sec inside" id="inside">
+  <div class="wrap">
+    <header class="sec-head center">
+      <h2 class="h2">“Most AI ads look <em>the same.”</em></h2>
+      <p class="lead">They do. So a senior designer approves every one of ours.</p>
+    </header>
+
+    <div class="plate" data-reveal data-plate>
+      <div class="plate-ad">
+        <div class="specimen">
+          <i class="mark tl"></i><i class="mark tr"></i><i class="mark bl"></i><i class="mark br"></i>
+          <figure class="ad r45"><img src="assets/work/P02.webp" width="864" height="1080" alt="Anora Organics Christmas gift set with face cream, body cream and lip balm in a kraft box." decoding="async" loading="lazy"></figure>
+          <button type="button" class="pt" style="--px:8%;--py:19%;--i:0" data-pt="1" aria-label="1. The gift idea">1</button>
+          <button type="button" class="pt" style="--px:15%;--py:46%;--i:1" data-pt="2" aria-label="2. What’s in the box">2</button>
+          <button type="button" class="pt" style="--px:92%;--py:76%;--i:2" data-pt="3" aria-label="3. The packaging">3</button>
+          <span class="stamp stamp-on" style="--tilt:-3deg" data-pt="4"><i></i>Reviewed by a senior designer</span>
+
+        </div>
+        <span class="label-sm dim">1080 × 1350</span>
+      </div>
+
+      <ol class="notes">
+        <li data-note="1" class="n-l" style="--px:8;--py:19"><span class="num">01</span><p><b>Lead with the gift.</b> “I’ve found the perfect gift for everyone.”</p><i class="lead-line" style="--i:0"></i></li>
+        <li data-note="2" class="n-l" style="--px:15;--py:46"><span class="num">02</span><p><b>Make the contents clear.</b> The labels tell you which product goes on your face, body or lips.</p><i class="lead-line" style="--i:1"></i></li>
+        <li data-note="3" class="n-r" style="--px:92;--py:76"><span class="num">03</span><p><b>Show it ready to give.</b> The open box shows exactly what they’ll unwrap.</p><i class="lead-line" style="--i:2"></i></li>
+        <li data-note="4" class="n-r" style="--px:100;--py:0"><span class="num">04</span><p><b>Check both sizes.</b> A designer checks the packaging and reads the headline at phone size in both formats.</p><i class="lead-line" style="--i:3"></i></li>
+      </ol>
+    </div>
+
+    <div class="inside-end">
+      <p class="h3 two">We use AI to produce. <span class="t2">A designer decides what ships.</span></p>
+      <a class="btn btn-buy" data-buy="inside" href="mailto:tor@twopalms.studio?subject=Statics%2025">
+        <span class="order-prints" aria-hidden="true"><img src="assets/work/P07-sm.webp" width="28" height="35" alt=""><img src="assets/work/R25-sm.webp" width="28" height="35" alt=""><img src="assets/work/H02-sm.webp" width="28" height="35" alt=""></span>
+          <span data-order-label>Get my ads</span>
+        <i class="btn-ar" aria-hidden="true"><svg width="20" height="20"><use href="#i-arrow"/></svg></i>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="sec how" id="how">
+  <div class="wrap">
+    <header class="sec-head">
+      <p class="eyebrow">How it works</p>
+      <h2 class="h2">Two minutes from you. <span class="t2">The rest is on us.</span></h2>
+    </header>
+
+    <ol class="rail" data-reveal data-rail>
+      <li class="step s2">
+        <div class="still" aria-hidden="true">
+          <div class="slip"><b>Your email</b><span>you@brand.com</span><b>Your store</b><span>yourbrand.com</span><b>Your product</b><span>Name or link</span></div>
+          <svg width="62" height="70" viewBox="0 0 62 70"><path d="M4 5L55 37L30 41L16 63Z" fill="#151410" stroke="white" stroke-width="4" stroke-linejoin="round"/></svg>
+        </div>
+        <div><h3 class="h3">Tell us what you sell.</h3><p class="body2">Add your email, store and product. We research your buyers.</p></div>
+      </li>
+      <li class="step s1">
+        <div class="still" aria-hidden="true">
+          <div class="pass"><span><img data-sun src="assets/sun.svg" width="38" height="38" alt=""><b>Statics</b><span>by twopalms</span></span><b><span data-price>$97</span><i>/week</i></b><small><span data-n>25</span> ads a week</small></div>
+        </div>
+        <div><h3 class="h3">Choose your plan.</h3><p class="body2">Pick 25, 50 or 100 ads a week. Request a pack and we’ll email you before payment.</p></div>
+      </li>
+      <li class="step s3">
+        <div class="still" aria-hidden="true"><img src="assets/work/R25-sm.webp" width="352" height="440" alt="" decoding="async" loading="lazy"><img src="assets/work/P06-sm.webp" width="352" height="440" alt="" decoding="async" loading="lazy"><img src="assets/work/R01-sm.webp" width="352" height="440" alt="" decoding="async" loading="lazy"></div>
+        <div><h3 class="h3">Get your first ads in 48 hours.</h3><p class="body2">Your first payment starts the clock. You can cancel before the next charge on day 7.</p></div>
+      </li>
+    </ol>
+    <div class="how-end">
+
+      <div class="dateline" data-dateline hidden>
+        <p class="h3">After payment <svg width="20" height="20" aria-hidden="true"><use href="#i-arrow"/></svg> your first batch within 48 hours of payment.</p>
+        <p class="small">48 hours from payment, weekends included.</p>
+      </div>
+      <ul class="facts facts-row"><li>No calls required</li><li>No contract</li><li>Cancel anytime</li></ul>
+      <a class="btn btn-buy" data-buy="how" href="mailto:tor@twopalms.studio?subject=Statics%2025">
+        <span class="order-prints" aria-hidden="true"><img src="assets/work/P07-sm.webp" width="28" height="35" alt=""><img src="assets/work/R25-sm.webp" width="28" height="35" alt=""><img src="assets/work/H02-sm.webp" width="28" height="35" alt=""></span>
+          <span data-order-label>Get my ads</span>
+        <i class="btn-ar" aria-hidden="true"><svg width="20" height="20"><use href="#i-arrow"/></svg></i>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="sec pricing" id="pricing" data-hide-bar>
+  <div class="wrap">
+    <header class="sec-head split">
+      <div>
+        <p class="eyebrow">Pricing</p>
+        <h2 class="h2">How many new ads do you need a week?</h2>
+      </div>
+      <p class="lead">Start with a two-minute brief. Pay when you’re ready. Cancel anytime.</p>
+    </header>
+
+    <div class="seg seg-plan" role="radiogroup" aria-label="Plan" style="--n:3" data-plan-seg>
+      <span class="thumb" aria-hidden="true"></span>
+      <input type="radio" name="planpick" id="pp-25" value="25" checked><label for="pp-25"><b>25</b><span>$97/week</span></label>
+      <input type="radio" name="planpick" id="pp-50" value="50"><label for="pp-50"><b>50</b><span>$179/week</span></label>
+      <input type="radio" name="planpick" id="pp-100" value="100"><label for="pp-100"><b>100</b><span>$299/week</span></label>
+    </div>
+
+    <div class="plans" data-reveal data-plans>
+      <article class="plan" data-plan-card="25">
+        <p class="eyebrow plan-tag" data-empty aria-hidden="true">&nbsp;</p>
+        <h3 class="h3">Statics 25</h3>
+        <p class="body2 plan-for">For brands spending under $30k/mo on Meta.</p>
+        <div class="vm" style="--cols:5" role="img" aria-label="5 concepts × 5 versions"></div>
+        <p class="price"><b>$97</b><span>/week</span></p>
+        <p class="small per">$3.88 an ad</p>
+        <ul class="plan-list">
+          <li>25 ads a week · 5 concepts × 5 versions</li>
+          <li>1 product · 1 brand</li>
+        </ul>
+        <p class="cycle-note">$291 on day 7, then $388 every 28 days starting on day 28.</p>
+        <a class="btn btn-buy" data-buy="card" data-plan="25" href="mailto:tor@twopalms.studio?subject=Statics%2025">
+          <span>Get my first 25 ads</span>
+          <i class="btn-ar" aria-hidden="true"><svg width="20" height="20"><use href="#i-arrow"/></svg></i>
+        </a>
+      </article>
+
+      <article class="plan plan-mid" data-plan-card="50">
+        <p class="eyebrow plan-tag" data-empty aria-hidden="true">&nbsp;</p>
+        <h3 class="h3">Statics 50</h3>
+        <p class="body2 plan-for">For brands spending $30–75k/mo on Meta.</p>
+        <div class="vm" style="--cols:10" role="img" aria-label="10 concepts × 5 versions"></div>
+        <p class="price"><b>$179</b><span>/week</span></p>
+        <p class="small per">$3.58 an ad · 25 more ads for $82 more a week</p>
+        <ul class="plan-list">
+          <li>50 ads a week · 10 concepts × 5 versions</li>
+          <li>Up to 3 products · up to 2 brands</li>
+        </ul>
+        <p class="cycle-note">$537 on day 7, then $716 every 28 days starting on day 28.</p>
+        <a class="btn btn-buy" data-buy="card" data-plan="50" href="mailto:tor@twopalms.studio?subject=Statics%2050">
+          <span>Get my first 50 ads</span>
+          <i class="btn-ar" aria-hidden="true"><svg width="20" height="20"><use href="#i-arrow"/></svg></i>
+        </a>
+      </article>
+
+      <article class="plan" data-plan-card="100">
+        <p class="eyebrow plan-tag">For agencies and media buyers</p>
+        <h3 class="h3">Statics 100</h3>
+        <p class="body2 plan-for">For brands spending $75k+/mo on Meta.</p>
+        <div class="vm" style="--cols:20" role="img" aria-label="20 concepts × 5 versions"></div>
+        <p class="price"><b>$299</b><span>/week</span></p>
+        <p class="small per">$2.99 an ad</p>
+        <ul class="plan-list">
+          <li>100 ads a week · 20 concepts × 5 versions</li>
+          <li>Up to 10 products · up to 3 brands</li>
+        </ul>
+        <p class="cycle-note">$897 on day 7, then $1,196 every 28 days starting on day 28.</p>
+        <a class="btn btn-buy" data-buy="card" data-plan="100" href="mailto:tor@twopalms.studio?subject=Statics%20100">
+          <span>Get my first 100 ads</span>
+          <i class="btn-ar" aria-hidden="true"><svg width="20" height="20"><use href="#i-arrow"/></svg></i>
+        </a>
+      </article>
+    </div>
+
+    <div class="under">
+      <p class="h3 two anchor"><span data-unit>$3.88</span> an ad on <span data-plan-name>Statics 25</span>. <span class="t2">Both sizes and the copy included.</span></p>
+      <div class="under-cols">
+        <p class="body2"><b>Every plan includes:</b> every ad in 4:5 and 9:16 with its copy · approved by a senior designer · first ads within 48 hours of payment, second batch within 7 days of your next payment, then weekly with revisions · found a winner? Get 5 more versions of it, inside your weekly ads · cancel anytime.</p>
+        <div class="under-notes">
+          <p class="body2">Wouldn’t run your first drop? We refund week 1 and you keep the ads. <a class="link" href="#guarantee">How the guarantee works</a></p>
+
+          <p class="body2">Not sure? Start with 25. You can move up or down from your panel.</p>
+          <p class="body2">Statics is for brands already running Meta ads. Need more than 100 a week, more than 3 brands, or video? <a class="link" data-call href="https://cal.com/aitor-truji/15min" target="_blank" rel="noopener"><b>Book a free call.</b></a></p>
+
+          <p class="small">USD. Pay for one week first, then three weeks on day 7. Starting on day 28, pay for four weeks every 28 days.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band guarantee" id="guarantee" data-track-view="GuaranteeView" aria-labelledby="g-title">
+  <div class="wrap">
+    <h2 class="eyebrow" id="g-title">The week-1 guarantee</h2>
+    <div class="g-top">
+      <div>
+        <blockquote class="display">“If you wouldn’t run them, we refund the week and <em>you keep the ads.”</em></blockquote>
+        <p class="lead">You don’t have to trust this page. See your first batch, then decide. <span data-d11>Decide before your second payment on day 7.</span></p>
+      </div>
+
+      <figure class="panel-row" aria-label="How the guarantee looks in your panel, under Billing">
+        <figcaption class="eyebrow">In your panel · Billing</figcaption>
+        <div class="pr-row">
+          <div>
+            <p class="pr-title">Week-1 guarantee</p>
+            <p class="pr-sub" data-guarantee-open hidden></p>
+          </div>
+          <span class="pr-btn">Claim my refund</span>
+        </div>
+      </figure>
+    </div>
+    <ol class="g-facts">
+      <li><span class="num">01</span><p><b>Covers your first week, on any plan.</b></p></li>
+      <li><span class="num">02</span><p><b>Claim it in your panel after delivery and before the day-7 charge.</b> Tell us why.</p></li>
+      <li><span class="num">03</span><p><b>The refund goes back to your card.</b> The ads stay yours.</p></li>
+    </ol>
+    <p class="small g-terms">One per business. For brands already running Meta ads. After a refund, your plan stops and your account closes. <a class="link" href="/statics/terms/" data-track="TermsOpen">Billing and guarantee</a></p>
+  </div>
+</section>
+
+<section class="sec note" id="note" aria-labelledby="note-title">
+  <div class="wrap">
+    <h2 class="sr-only" id="note-title">A note from Tor and Pol</h2>
+    <figure class="note-card">
+      <div class="founders">
+        <figure><img src="assets/team/tor-800.webp" width="800" height="1000" alt="Tor Truji" loading="lazy" decoding="async"><span>Tor</span></figure>
+        <figure><img src="assets/team/pol-800.webp" width="800" height="800" alt="Pol Casals" loading="lazy" decoding="async"><span>Pol</span></figure>
+      </div>
+      <blockquote>
+        <p>We’re Tor and Pol, the founders of twopalms.</p>
+        <p class="note-key">If we wouldn’t run it, we won’t send it.</p>
+        <p>We run our own brands too. We know what it’s like to open Ads Manager on Monday and have nothing new to test.</p>
+        <p>That’s why we built Statics. You send us one short brief. We research your customers, write the copy and design new ads every week. We use AI for production. A senior designer signs off on every ad.</p>
+      </blockquote>
+      <figcaption><span>Tor &amp; Pol</span><img data-sun src="assets/sun.svg" width="25" height="25" alt=""></figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="sec faqs" id="faq">
+  <div class="wrap faq-grid">
+    <header class="sec-head faq-head">
+      <p class="eyebrow">FAQ</p>
+      <h2 class="h2">Before you pay.</h2>
+      <p class="body2 faq-mail">Still unsure? Email <a class="link" href="mailto:tor@twopalms.studio"><b>tor@twopalms.studio</b></a>. A person reads every one.</p>
+    </header>
+
+    <div class="faq-list">
+      <details class="faq" data-q="1">
+        <summary><span>What exactly do I get each week?</span><i class="pm" aria-hidden="true"></i></summary>
+
+        <div class="faq-body"><p>25, 50 or 100 ads, depending on your plan. That’s 5, 10 or 20 new concepts, with 5 versions of each. <span data-what-changes-faq></span>Every ad comes in 4:5 and 9:16, with its primary text and headline, named and ready to upload.</p></div>
+      </details>
+      <details class="faq" data-q="2">
+        <summary><span>Is this AI? Who makes the ads?</span><i class="pm" aria-hidden="true"></i></summary>
+        <div class="faq-body"><p>We use AI in production. Our team chooses the ideas, writes the copy and checks how your products look in both formats. A senior designer reviews every ad before you get it.</p><p class="faq-sign"><img class="avatar" src="assets/team/tor-360.webp" width="28" height="28" alt="" loading="lazy"><img class="avatar" src="assets/team/pol-360.webp" width="28" height="28" alt="" loading="lazy"> Tor &amp; Pol</p></div>
+      </details>
+      <details class="faq" data-q="3">
+        <summary><span>How does billing work?</span><i class="pm" aria-hidden="true"></i></summary>
+
+        <div class="faq-body"><p>We’ll confirm your request before you pay. Your first payment covers one week. On day 7, we charge for the next three weeks together. From day 28, we charge every 28 days for four weeks. For example, Statics 25 costs $97 to start, $291 on day 7 and $388 every 28 days from day 28. All prices are in USD.</p></div>
+      </details>
+      <details class="faq" data-q="4">
+        <summary><span>Can I cancel?</span><i class="pm" aria-hidden="true"></i></summary>
+        <div class="faq-body"><p>Yes. Go to Billing in your panel before the next charge. You’ll keep your ads and get every batch you’ve paid for. You can also talk to Tor about what you’d like us to improve.</p></div>
+      </details>
+      <details class="faq" data-q="5">
+        <summary><span>What if I don’t like them?</span><i class="pm" aria-hidden="true"></i></summary>
+
+        <div class="faq-body"><p>If you wouldn’t run them, we refund the week and you keep the ads. Claim it in your panel after delivery and before the day-7 charge and tell us why. It covers week 1, one per business, for brands already running Meta ads.</p></div>
+      </details>
+      <details class="faq" data-q="6">
+        <summary><span>Can I ask for changes?</span><i class="pm" aria-hidden="true"></i></summary>
+
+        <div class="faq-body"><p>Yes. You can request revisions in your panel. Tell us which ad to change and what you’d like us to fix. Only the first batch is covered by the refund guarantee.</p></div>
+      </details>
+      <details class="faq" data-q="7">
+        <summary><span>Do you need access to my ad account or my store?</span><i class="pm" aria-hidden="true"></i></summary>
+
+        <div class="faq-body"><p>No. We never touch your ad account or your store. We work from your website and what you send us. You or your media buyer upload the ads.</p></div>
+      </details>
+      <details class="faq" data-q="8">
+        <summary><span>When do I get my first ads?</span><i class="pm" aria-hidden="true"></i></summary>
+
+        <div class="faq-body"><p>Your first batch arrives within 48 hours of payment, including weekends. You’ll get the second batch within 7 days of your second payment, then a new batch every week.</p></div>
+      </details>
+      <details class="faq" data-q="9">
+        <summary><span>Will they look like my brand?</span><i class="pm" aria-hidden="true"></i></summary>
+        <div class="faq-body"><p>Yes. We use your fonts, your colors and your real product. Each concept starts from your reviews and the reason people buy. No font files? We match your type as closely as we can and tell you.</p></div>
+      </details>
+      <details class="faq" data-q="10">
+        <summary><span>How do you keep the price so low?</span><i class="pm" aria-hidden="true"></i></summary>
+
+        <div class="faq-body"><p>AI speeds up production. We skip meetings and edit rounds, and Statics 25 covers one product. That’s how we keep the price at $97/week.</p></div>
+      </details>
+      <details class="faq" data-q="11">
+        <summary><span>Do you promise results?</span><i class="pm" aria-hidden="true"></i></summary>
+        <div class="faq-body"><p>No. Nobody can honestly promise your ROAS. What we stand behind is ads you’d run: week 1 is guaranteed, and after that you can cancel anytime.</p></div>
+      </details>
+      <details class="faq" data-q="12">
+        <summary><span>Can you follow my claims rules?</span><i class="pm" aria-hidden="true"></i></summary>
+        <div class="faq-body"><p>Yes. Tell us in your brief what you can’t say, and every ad follows it. Useful for supplements, skincare and anything regulated.</p></div>
+      </details>
+
+      <details class="faq-more">
+        <summary><span>More questions</span><i class="pm" aria-hidden="true"></i></summary>
+        <div class="faq-more-in">
+          <details class="faq" data-q="13">
+            <summary><span>What’s a remix?</span><i class="pm" aria-hidden="true"></i></summary>
+
+            <div class="faq-body"><p>Found a winner? Tap Remix on that concept. It joins your queue and comes back as 5 new versions in an upcoming drop, as part of your weekly plan.</p></div>
+          </details>
+          <details class="faq" data-q="14">
+            <summary><span>Which plan should I pick?</span><i class="pm" aria-hidden="true"></i></summary>
+
+            <div class="faq-body"><p>Go by your Meta spend: Statics 25 below $30k a month, Statics 50 from $30k to under $75k, Statics 100 for $75k+ or agencies. Not sure? Start with 25. You can change plans in your panel, from your next renewal.</p></div>
+          </details>
+          <details class="faq" data-q="15">
+            <summary><span>How many products and brands can I add?</span><i class="pm" aria-hidden="true"></i></summary>
+            <div class="faq-body"><p>Statics 25: 1 product, 1 brand. Statics 50: up to 3 products, up to 2 brands. Statics 100: up to 10 products, up to 3 brands. Each brand gets its own brief.</p></div>
+          </details>
+          <details class="faq" data-q="16">
+            <summary><span>Do you do video, or more than 100 a week?</span><i class="pm" aria-hidden="true"></i></summary>
+            <div class="faq-body"><p>Not in Statics. Need more than 100 a week, more than 3 brands, or video? <a class="link" data-call href="https://cal.com/aitor-truji/15min" target="_blank" rel="noopener"><b>Book a free call.</b></a></p></div>
+          </details>
+          <details class="faq" data-q="17">
+            <summary><span>Do you run the ads for me?</span><i class="pm" aria-hidden="true"></i></summary>
+            <div class="faq-body"><p>No. You get them named and ready to upload. You or your media buyer launch them.</p></div>
+          </details>
+          <details class="faq" data-q="18">
+            <summary><span>Who owns the ads?</span><i class="pm" aria-hidden="true"></i></summary>
+
+            <div class="faq-body"><p>You do. Use them anywhere, as often as you like. No twopalms branding on them.</p></div>
+          </details>
+          <details class="faq" data-q="19">
+            <summary><span>Is this for brands not running Meta ads yet?</span><i class="pm" aria-hidden="true"></i></summary>
+            <div class="faq-body"><p>No. Statics is built for brands already running Meta ads, and the week-1 guarantee needs active ads in the Meta Ad Library.</p></div>
+          </details>
+
+        </div>
+      </details>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="band closing" id="start" data-hide-bar>
+  <div class="wrap">
+    <div class="close-grid">
+
+      <h2 class="display">Get your first ads <span class="t2" data-close-line>within 48 hours of payment.</span></h2>
+      <div class="close-buy">
+        <a class="btn btn-buy btn-light" data-buy="close" href="mailto:tor@twopalms.studio?subject=Statics%2025">
+          <span class="order-prints" aria-hidden="true"><img src="assets/work/P07-sm.webp" width="28" height="35" alt=""><img src="assets/work/R25-sm.webp" width="28" height="35" alt=""><img src="assets/work/H02-sm.webp" width="28" height="35" alt=""></span>
+          <span data-order-label>Get my ads</span>
+          <i class="btn-ar" aria-hidden="true"><svg width="20" height="20"><use href="#i-arrow"/></svg></i>
+        </a>
+        <p class="small"><span data-price>$97</span>/week. Cancel anytime. If you wouldn’t run them, we refund the week and you keep the ads.</p>
+
+        <p class="small proof" data-proof hidden></p>
+      </div>
+    </div>
+
+    <div class="foot">
+      <a class="brand brand-light" href="#page" aria-label="Statics by twopalms"><img data-sun src="assets/sun.svg" width="38" height="38" alt=""><b>Statics</b><span>by twopalms</span></a>
+      <nav aria-label="Footer"><a class="link" href="/statics/terms/">Details</a><a class="link" href="/privacy/">Privacy</a><a class="link" href="mailto:tor@twopalms.studio">Contact</a></nav>
+      <a class="link" href="mailto:tor@twopalms.studio">tor@twopalms.studio</a>
+      <p class="small">© 2026 Mushin Consulting LLC, trading as twopalms.</p>
+    </div>
+  </div>
+</footer>
+
+<div class="bar" data-bar aria-hidden="true">
+  <a class="bar-plan" data-buy="bar" tabindex="-1" href="mailto:tor@twopalms.studio?subject=Statics%2025">
+    <span class="eyebrow" data-swap data-plan-name>Statics 25</span>
+    <span class="bar-price"><span data-swap data-price>$97</span>/week</span>
+  </a>
+  <a class="btn btn-buy btn-compact" data-buy="bar" tabindex="-1" href="mailto:tor@twopalms.studio?subject=Statics%2025">
+    <span class="order-prints" aria-hidden="true"><img src="assets/work/P07-sm.webp" width="28" height="35" alt=""><img src="assets/work/R25-sm.webp" width="28" height="35" alt=""><img src="assets/work/H02-sm.webp" width="28" height="35" alt=""></span>
+          <span data-order-label>Get my ads</span>
+    <i class="btn-ar" aria-hidden="true"><svg width="20" height="20"><use href="#i-arrow"/></svg></i>
+  </a>
+</div>
+
+<dialog class="sheet-dlg" id="sheet" aria-labelledby="sheet-title">
+  <div class="scrim" data-close></div>
+  <form class="sheet" method="dialog" data-sheet-form data-mode="brief">
+    <header class="sheet-head" data-drag>
+      <span class="grab" aria-hidden="true"></span>
+      <h2 class="sheet-title" id="sheet-title" tabindex="-1" autofocus>Your brief</h2>
+      <span class="sheet-count" data-sheet-count>1 / 2</span>
+      <button type="button" class="x" data-close aria-label="Close"><svg width="20" height="20" aria-hidden="true"><use href="#i-x"/></svg></button>
+    </header>
+
+    <div class="sheet-body">
+      <fieldset class="brief-fields" data-brief-fields>
+        <p class="brief-intro">We’ll use your monthly Meta spend to recommend a pack. You choose how many ads to get.</p>
+        <label class="brief-row">Email
+          <input type="email" required name="email" maxlength="199" autocomplete="email" autocapitalize="none" spellcheck="false" placeholder="you@yourbrand.com" enterkeyhint="next">
+        </label>
+        <label class="brief-row">Your store
+          <input type="text" required name="site_url" maxlength="500" inputmode="url" autocomplete="url" autocapitalize="none" spellcheck="false" placeholder="yourbrand.com" enterkeyhint="next">
+        </label>
+        <label class="brief-row">First product
+          <input type="text" required name="product" maxlength="300" autocomplete="off" placeholder="Product name or link" enterkeyhint="done">
+        </label>
+        <label class="brief-row">Monthly Meta ad spend (USD)
+          <select name="spend_band" required>
+            <option value="" disabled selected>Choose a range</option>
+            <option value="new">Not running Meta ads yet</option>
+            <option value="under30">Under $30,000</option>
+            <option value="mid">$30,000–$74,999</option>
+            <option value="high">$75,000–$99,999</option>
+            <option value="scale">$100,000 or more</option>
+          </select>
+        </label>
+        <details class="brief-extra">
+          <summary><span>Add brand files or notes <small>Optional</small></span><i class="pm" aria-hidden="true"></i></summary>
+          <label class="brief-row">Brand files
+            <input type="text" name="assets_url" maxlength="500" placeholder="Link to a folder with photos, logo or fonts" inputmode="url" autocapitalize="none" spellcheck="false">
+          </label>
+          <label class="brief-row">Anything else we should know?
+            <textarea name="notes" rows="3" maxlength="4000" placeholder="Offers, words to avoid or claims you can’t make"></textarea>
+          </label>
+        </details>
+
+      </fieldset>
+      <fieldset class="brief-fields" data-review-fields hidden disabled>
+        <div class="pack-layout">
+          <div class="pack-list" role="radiogroup" aria-labelledby="pack-title">
+            <h3 id="pack-title">How many ads a week?</h3>
+            <div class="spend-rec" data-rec aria-live="polite" hidden>
+              <span data-rec-message></span>
+              <button type="button" data-switch-pack></button>
+            </div>
+            <input type="radio" name="plan" id="sp-25" value="25" checked>
+            <label for="sp-25" class="pack">
+              <span class="pack-tick"><svg width="16" height="16" aria-hidden="true"><use href="#i-check"/></svg></span>
+              <span class="pack-title"><b>25 ads</b> <span>$97<small>/week</small></span></span>
+              <span class="best-fit">Recommended for your spend</span>
+              <span class="pack-spec">5 concepts × 5 versions</span>
+              <span class="pack-limit">1 product · 1 brand</span>
+            </label>
+            <input type="radio" name="plan" id="sp-50" value="50">
+            <label for="sp-50" class="pack">
+              <span class="pack-tick"><svg width="16" height="16" aria-hidden="true"><use href="#i-check"/></svg></span>
+              <span class="pack-title"><b>50 ads</b> <span>$179<small>/week</small></span></span>
+              <span class="best-fit">Recommended for your spend</span>
+              <span class="pack-spec">10 concepts × 5 versions</span>
+              <span class="pack-limit">Up to 3 products · 2 brands</span>
+            </label>
+            <input type="radio" name="plan" id="sp-100" value="100">
+            <label for="sp-100" class="pack">
+              <span class="pack-tick"><svg width="16" height="16" aria-hidden="true"><use href="#i-check"/></svg></span>
+              <span class="pack-title"><b>100 ads</b> <span>$299<small>/week</small></span></span>
+              <span class="best-fit">Recommended for your spend</span>
+              <span class="pack-spec">20 concepts × 5 versions</span>
+              <span class="pack-limit">Up to 10 products · 3 brands</span>
+            </label>
+            <p class="pack-includes">Every ad comes in <b>Feed (4:5)</b> and <b>Stories (9:16)</b>, with a headline and primary text.</p>
+          </div>
+          <div class="pack-order">
+            <h3>What happens next</h3>
+            <ol class="pack-clock" aria-live="polite" aria-atomic="true">
+              <li><b data-sheet="today">$97 for week 1</b><p data-sheet="items">25 ads for your first week.</p></li>
+              <li><b data-sheet="first">First delivery within 48 hours</b><p data-sheet="due">The clock starts when payment is confirmed.</p></li>
+              <li><b data-sheet="time">Day 7 · $291 for weeks 2–4</b><p data-sheet="then">From day 28, $388 every 28 days. Cancel before any charge to stop it.</p></li>
+            </ol>
+            <details class="pack-terms">
+              <summary>Renewal, cancellation &amp; refund terms <i class="pm" aria-hidden="true"></i></summary>
+              <div class="terms-box" data-sheet="terms">
+                <p>Day 0 is the day you pay. We charge automatically on day 7, then every 28 days from day 28. You get your second batch within 7 days of the second payment, then one batch each week. Cancel under Billing before renewal to stop future charges.</p>
+                <p>For brands already running Meta ads, the first week is refundable if you wouldn’t run the ads. Claim after delivery, before the day-7 charge. One refund per business. You keep the ads.</p>
+                <p><a class="link" href="/statics/terms/" target="_blank" rel="noopener">Read the billing and guarantee details</a></p>
+              </div>
+            </details>
+          </div>
+        </div>
+        <div class="brief-recap">
+          <span><b data-recap-product></b><small data-recap-store></small></span>
+          <button type="button" data-edit-brief>Edit brief</button>
+        </div>
+      </fieldset>
+      <section data-complete hidden>
+        <img src="assets/sun.svg" width="54" height="54" alt="">
+        <h3>Thanks for your brief.</h3>
+        <p>We’ll email <b data-address></b> to confirm your request for <b data-result-pack></b>. You haven’t been charged. The 48 hours start when you pay.</p>
+        <button type="button" class="btn btn-buy" data-close>Done</button>
+      </section>
+      <i class="sheet-end" data-sheet-end aria-hidden="true"></i>
+    </div>
+
+    <footer class="sheet-foot" data-brief-foot>
+      <p class="err-line" data-brief-error role="alert" hidden></p>
+      <button type="submit" class="btn btn-buy btn-brief" data-save-brief>
+        <span>Choose my weekly pack</span>
+        <i class="btn-ar" aria-hidden="true"><svg width="20" height="20"><use href="#i-arrow"/></svg></i>
+      </button>
+      <p class="fine">Continuing saves your brief. We may email you about it if you stop here. <a class="link" href="/statics/terms/#brief" target="_blank" rel="noopener">Privacy</a></p>
+    </footer>
+    <footer class="sheet-foot" data-review-foot hidden>
+      <div class="contact-brief">
+        <p>We’ll email you to confirm your order. No payment is taken here.</p>
+        <p class="err-line" role="alert" data-review-error hidden></p>
+      </div>
+      <button type="submit" class="btn btn-pay" disabled>Request my pack</button>
+    </footer>
+  </form>
+</dialog>
+
+<dialog id="viewer" aria-label="Work by twopalms">
+  <button type="button" class="exit" aria-label="Close viewer" autofocus><svg width="20" height="20" aria-hidden="true"><use href="#i-x"/></svg></button>
+  <div class="viewer-body">
+    <img alt="" hidden>
+    <video controls playsinline preload="none" aria-label="Selected static ads, with instrumental music" hidden></video>
+    <div class="paging">
+      <button type="button" data-step="-1" aria-label="Previous ad"><svg width="20" height="20" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+      <p aria-live="polite"></p>
+      <button type="button" data-step="1" aria-label="Next ad"><svg width="20" height="20" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+    </div>
+  </div>
+</dialog>
+<script src="statics.js" defer></script>
+</body>
+</html>
