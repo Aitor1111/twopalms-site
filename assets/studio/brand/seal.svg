@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="240" viewBox="0 0 200 200" fill="#090909">
+<defs><path id="upper" d="M29,100a71,71 0 1 1 142,0"/><path id="lower" d="M15,100a85,85 0 1 0 170,0"/></defs>
+<circle cx="100" cy="100" r="98" fill="none" stroke="#080808" stroke-width="1.7"/><circle cx="100" cy="100" r="62.5" fill="none" stroke="#080808" stroke-width="1.6"/>
+<g font-family="Helvetica Neue,Arial,sans-serif" font-weight="750" font-size="17.2" text-anchor="middle" letter-spacing="1.1">
+<text><textPath href="#upper" startOffset="50%">TWOPALMS STUDIO</textPath></text>
+<text font-size="15.5"><textPath href="#lower" startOffset="50%">CREATIVE DEPARTMENT</textPath></text></g>
+<circle cx="23" cy="99" r="3.3"/><circle cx="177" cy="99" r="3.3"/>
+<g transform="translate(58 51) scale(.205)"><path d="M135 0L85 0L85 49.64L49.9 14.54L14.54 49.9L49.64 85L0 85L0 135L49.64 135L14.54 170.1L49.9 205.46L83 172.36L83 496L137 496L137 172.36L170.1 205.46L205 170.56L239.9 205.46L273 172.36L273 496L327 496L327 172.36L360.1 205.46L395.46 170.1L360.36 135L410 135L410 85L360.36 85L395.46 49.9L360.1 14.54L325 49.64L325 0L275 0L275 49.64L239.9 14.54L205 49.44L170.1 14.54L135 49.64L135 0ZM205 50.36L239.64 85L170.36 85L205 50.36ZM170.36 135L205 169.64L239.64 135L170.36 135Z"/></g></svg>
