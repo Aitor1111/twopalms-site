@@ -437,7 +437,7 @@
         <div class="still" aria-hidden="true">
           <div class="pass"><span><img data-sun src="assets/sun.svg" width="38" height="38" alt=""><b>Statics</b><span>by twopalms</span></span><b><span data-price>$97</span><i>/week</i></b><small><span data-n>25</span> ads a week</small></div>
         </div>
-        <div><h3 class="h3">Choose your plan.</h3><p class="body2">Pick 25, 50 or 100 ads a week. Request a pack and we’ll email you before payment.</p></div>
+        <div><h3 class="h3">Choose your plan.</h3><p class="body2">Pick 25, 50 or 100 ads a week. Start with one week. Cancel before day 7 and you won’t be charged again.</p></div>
       </li>
       <li class="step s3">
         <div class="still" aria-hidden="true"><img src="assets/work/R25-sm.webp" width="352" height="440" alt="" decoding="async" loading="lazy"><img src="assets/work/P06-sm.webp" width="352" height="440" alt="" decoding="async" loading="lazy"><img src="assets/work/R01-sm.webp" width="352" height="440" alt="" decoding="async" loading="lazy"></div>
@@ -861,10 +861,16 @@
       <p class="fine">Continuing saves your brief. We may email you about it if you stop here. <a class="link" href="/statics/terms/#brief" target="_blank" rel="noopener">Privacy</a></p>
     </footer>
     <footer class="sheet-foot" data-review-foot hidden>
-      <div class="contact-brief">
+      <p class="err-line" role="alert" data-review-error hidden></p>
+      <div class="contact-brief" data-request-only>
         <p>We’ll email you to confirm your order. No payment is taken here.</p>
-        <p class="err-line" role="alert" data-review-error hidden></p>
       </div>
+      <label class="check" data-pay-only hidden>
+        <input type="checkbox" name="consent" value="1" autocomplete="off" disabled>
+        <span class="box"><svg width="14" height="14" aria-hidden="true"><use href="#i-check"/></svg></span>
+        <span data-consent-text></span>
+      </label>
+      <p class="fine" data-pay-only hidden>By continuing you agree to the <a class="link" href="/statics/terms/" target="_blank" rel="noopener">Terms of Service</a>. Secure checkout by Stripe.</p>
       <button type="submit" class="btn btn-pay" disabled>Request my pack</button>
     </footer>
   </form>

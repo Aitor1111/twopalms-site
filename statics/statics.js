@@ -82,7 +82,9 @@
   const fields = $('[data-brief-fields]', form);
   const review = $('[data-review-fields]', form);
   const done = $('[data-complete]', form);
-  let draftToken = '', saving = false;
+  let draftToken = '', saving = false, order = null, leaving = false;
+  const consent = form ? form.elements.consent : null;
+  const requestTerms = form ? $('[data-sheet="terms"]', form).innerHTML : '';
   const spendPlan = { new:'25', under30:'25', mid:'50', high:'100', scale:'100' };
   function syncMore() {
     if (sheetBody && form) form.classList.toggle('has-more', sheetBody.scrollHeight - sheetBody.scrollTop - sheetBody.clientHeight > 12);
@@ -113,8 +115,61 @@
         : 'For your monthly spend, we recommend ' + other.n + ' ads (' + other.concepts + ' concepts) a week.';
       switchBtn.textContent = 'Switch to ' + other.n + ' ads · ' + money(other.price) + '/week';
     }
-    $('.btn-pay',form).textContent = 'Request ' + p.n + ' ads a week';
+    renderOrder();
     if (dlg && dlg.open) syncMore();
+  }
+  function renderOrder() {
+    const o = order && order.plans[state.plan], box = $('[data-sheet="terms"]', form), pay = $('.btn-pay', form);
+    $$('[data-request-only]', form).forEach(el => { el.hidden = !!o; });
+    $$('[data-pay-only]', form).forEach(el => { el.hidden = !o; });
+    consent.disabled = !o;
+    if (consent.dataset.plan !== state.plan) { consent.checked = false; consent.dataset.plan = state.plan; }
+    if (o) {
+      box.replaceChildren(...o.terms.split('\n\n').map(text => {
+        const el = document.createElement('p');
+        el.textContent = text;
+        return el;
+      }));
+      $('[data-consent-text]', form).textContent = o.consent;
+      pay.textContent = leaving ? 'Opening checkout…' : o.button;
+    } else {
+      box.innerHTML = requestTerms;
+      pay.textContent = 'Request ' + S.PLANS[state.plan].n + ' ads a week';
+    }
+    pay.disabled = saving || leaving || form.dataset.mode !== 'review' || !!o && !consent.checked;
+  }
+  function tracking() {
+    const out = {};
+    let kept = {};
+    try { kept = JSON.parse(sessionStorage.getItem('statics_trk') || '{}') || {}; } catch {}
+    ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'fbclid'].forEach(k => {
+      const v = query && query.get(k) || kept[k];
+      if (typeof v === 'string' && v) out[k] = v.slice(0, 300);
+    });
+    try { sessionStorage.setItem('statics_trk', JSON.stringify(out)); } catch {}
+    try { const x = localStorage.getItem('tp_xid'); if (x) out.xid = x.slice(0, 80); } catch {}
+    return out;
+  }
+  function checkout() {
+    const p = S.PLANS[state.plan], o = order.plans[state.plan];
+    const post = document.createElement('form');
+    post.method = 'post';
+    post.action = order.action;
+    post.hidden = true;
+    let tz = '';
+    try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch {}
+    const values = Object.assign(tracking(), { lead_token: draftToken, plan: state.plan, a: state.a || '', tz: tz,
+      consent: '1', terms_version: order.terms_version, terms_text: o.terms });
+    Object.keys(values).forEach(k => {
+      const i = document.createElement('input');
+      i.type = 'hidden'; i.name = k; i.value = values[k];
+      post.append(i);
+    });
+    document.body.append(post);
+    leaving = true;
+    renderOrder();
+    track('InitiateCheckout', { value: p.price, currency: 'USD', content_ids: [p.id], content_type: 'product' });
+    post.submit();
   }
   function sheetMode(mode) {
     const isBrief = mode === 'brief', isReview = mode === 'review';
@@ -128,7 +183,6 @@
     $('[data-brief-foot]').hidden = !isBrief;
     $('[data-review-foot]').hidden = !isReview;
     $('[data-save-brief]', form).disabled = !isBrief;
-    $('.btn-pay', form).disabled = !isReview;
     $$('[role="alert"]',form).forEach(el => { el.hidden = true; });
     if (isReview) {
       $('[data-recap-product]').textContent = form.elements.product.value.trim();
@@ -143,7 +197,7 @@
   function openSheet(plan, position, instant) {
     if (!canDialog) return;
     if (!dlg.open || closing) {
-      if (form.dataset.mode === 'done') { form.reset(); draftToken = ''; sheetMode('brief'); }
+      if (form.dataset.mode === 'done') { form.reset(); draftToken = ''; order = null; sheetMode('brief'); }
       else sheetMode(form.dataset.mode);
     }
     if (closing) {
@@ -204,9 +258,13 @@
         $('#sp-' + target).focus({ preventScroll: true });
       }
     });
+    consent.addEventListener('change', renderOrder);
+    window.addEventListener('pageshow', () => { if (leaving) { leaving = false; renderOrder(); } });
+    tracking();
     form.addEventListener('submit', async function (e) {
       e.preventDefault();
-      if (saving || form.dataset.mode === 'done') return;
+      if (saving || leaving || form.dataset.mode === 'done') return;
+      if (form.dataset.mode === 'review' && order) { if (consent.checked) checkout(); return; }
       const first = form.dataset.mode === 'brief';
       const data = new URLSearchParams();
       for (const field of ['email','site_url','product','assets_url','notes','spend_band']) {
@@ -214,6 +272,7 @@
       }
       data.set('plan', state.plan);
       data.set('a', state.a || '');
+      Object.entries(tracking()).forEach(([k, v]) => data.set(k, v));
       if (draftToken) data.set('lead_token', draftToken);
       if (!first) data.set('request_pack', '1');
       try { data.set('tz', Intl.DateTimeFormat().resolvedOptions().timeZone); } catch {}
@@ -239,6 +298,7 @@
           return;
         }
         draftToken = result.lead_token;
+        order = result.order && result.order.plans && result.order.plans[state.plan] ? result.order : null;
         if (first) {
           sheetMode('review');
         } else {
@@ -258,8 +318,10 @@
       } finally {
         clearTimeout(timeout);
         button.removeAttribute('aria-busy');
-        button.disabled = area.disabled = area.hidden;
+        area.disabled = area.hidden;
+        button.disabled = area.hidden;
         saving = false;
+        renderOrder();
       }
     });
     if (!canDialog) return;

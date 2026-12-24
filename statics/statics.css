@@ -1415,3 +1415,5 @@ html[data-plan="25"] .plan[data-plan-card="25"],html[data-plan="50"] .plan[data-
  .sheet[data-mode=review] .sheet-head{position:sticky;top:0;z-index:3;background:var(--card)}
  .sheet[data-mode=review] .sheet-foot::before{display:none}
 }
+
+.sheet [data-review-foot] [hidden]{display:none}
